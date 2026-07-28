@@ -14,19 +14,11 @@ authController.get('/register', isGuest, (req, res) => {
 
 authController.post('/register', isGuest, async (req, res) => {
 
-    // { email: 'test', password: 'test', rePassword: 'test' }
-
     try {
 
         const userData = await createUserSchema.parseAsync(req.body);
-        // console.log(userData);
 
         const result = await authService.register(userData);
-        // console.log(result);
-
-        // const userCount = await authService.userCount();
-
-        // console.log(userCount);
 
         const token = createAuthToken(result);
 
@@ -35,8 +27,6 @@ authController.post('/register', isGuest, async (req, res) => {
         res.redirect('/');
 
     } catch (error) {
-
-        console.dir(error, { depth: null });
 
         const errorMessage = getErrorMessage(error);
 

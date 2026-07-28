@@ -27,7 +27,3 @@ export async function login({ email, password }) {
 
     return result;
 }
-
-export async function userCount() {
-    return await prisma.user.count();
-}
