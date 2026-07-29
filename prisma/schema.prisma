@@ -17,5 +17,36 @@ model User {
     email    String @unique
     password String
 
+    matchesCreated Match[] @relation("UserCreatedMatches")
+    likedMatches   Match[] @relation("UserLikedMatches")
+
     @@map("users")
 }
+
+model Match {
+    id          String @id @default(cuid())
+    homeTeam    String
+    awayTeam    String
+    homeGoals   Int    @default(0)
+    awayGoals   Int    @default(0)
+    stage       String
+    venue       String
+    date        String
+    // date        DateTime
+    imageUrl    String
+    description String
+
+    ownerId String
+    owner   User   @relation(fields: [ownerId], references: [id], name: "UserCreatedMatches")
+
+    likedBy User[] @relation("UserLikedMatches")
+
+    @@map("matches")
+}
+
+// model Comment {
+//     id      String @id @default(cuid())
+//     content String
+//     userId  String
+//     user    User   @relation(fields: [userId], references: [id])
+// }
