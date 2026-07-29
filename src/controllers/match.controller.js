@@ -56,8 +56,8 @@ matchController.get('/dashboard', async (req, res) => {
 
 });
 
-matchController.get('/details/:matchId', isAuthenticated, async (req, res) => {
-
+matchController.get('/details/:matchId', async (req, res) => {
+    // /isAuthenticated,
     const matchId = req.params.matchId;
     const userId = req?.user?.id;//TODO TODO TODO
 
@@ -65,7 +65,9 @@ matchController.get('/details/:matchId', isAuthenticated, async (req, res) => {
 
     const match = await matchService.getMatch(matchId);
 
-    res.render('match/details', { match });
+    const isOwner = match.ownerId === userId;
+
+    res.render('match/details', { match, isOwner });
 
 });
 
