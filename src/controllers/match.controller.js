@@ -145,7 +145,8 @@ function prepareStageViewData(match = {}) {
 
         const option = {
             value: stage,
-            selected: match.stage === stage ? "selected" : "",
+            // selected: match.stage === stage ? "selected" : "",
+            selected: match.stage === stage,
         };
 
         return option;

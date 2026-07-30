@@ -6,13 +6,14 @@ import "dotenv/config";
 import routes from './routes.js';
 import cookieParser from 'cookie-parser';
 import { authMiddleware } from './middlewares/auth.middleware.js';
-
+import * as helpers from './views/helpers';
 
 const app = express();
 
 
 app.engine('hbs', engine({
     extname: 'hbs',
+    helpers,
 }));
 app.set('view engine', 'hbs');
 app.set('views', './src/views');

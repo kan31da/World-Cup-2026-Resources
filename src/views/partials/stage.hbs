@@ -2,7 +2,8 @@
 <select id="stage" name="stage">
 
     {{#each stageOptions}}
-    <option {{selected}}>{{value}}</option>
+    {{!-- <option {{selected}}>{{value}}</option> --}}
+    <option {{isSelected}}>{{value}}</option>
     {{/each}}
 
 </select>
