@@ -5,6 +5,7 @@ import "dotenv/config";
 
 import routes from './routes.js';
 import cookieParser from 'cookie-parser';
+import cors from 'cors';
 import { authMiddleware } from './middlewares/auth.middleware.js';
 import * as helpers from './views/helpers';
 
@@ -20,6 +21,7 @@ app.set('views', './src/views');
 
 app.use(express.static('./src/public'));
 
+app.use(cors());
 
 app.use(express.urlencoded());
 
