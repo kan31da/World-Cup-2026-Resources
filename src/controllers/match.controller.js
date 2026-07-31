@@ -9,7 +9,10 @@ import { error } from 'node:console';
 const matchController = Router();
 
 matchController.get('/create', isAuthenticated, (req, res) => {
-    res.render('match/create');
+
+    const stageOptions = prepareStageViewData();
+
+    res.render('match/create', { stageOptions });
 });
 
 
@@ -18,7 +21,7 @@ matchController.post('/create', isAuthenticated, async (req, res) => {
     const userId = req.user.id;//TODO TODO TODO
     // const userId = req?.user?.id;//TODO TODO TODO
 
-    console.log(userId);
+    // console.log(userId);
 
     try {
 
@@ -43,7 +46,9 @@ matchController.post('/create', isAuthenticated, async (req, res) => {
 
         const errorMessage = getErrorMessage(error);
 
-        return res.status(400).render('match/create', { error: errorMessage, match: req.body });
+        const stageOptions = prepareStageViewData(req.body);
+
+        return res.status(400).render('match/create', { error: errorMessage, match: req.body, stageOptions });
     }
 
     res.redirect('/match/dashboard');
@@ -133,6 +138,20 @@ matchController.get('/delete/:matchId', isAuthenticated, async (req, res) => {
     await matchService.deleteOwnMatch(matchId, userId);
 
     res.redirect('/match/dashboard');
+
+});
+
+matchController.get('/report', async (req, res) => {
+
+    try {
+
+        const topScoreMatches = await matchService.GetTopScoreMatches();
+
+        res.render('match/report', { topScoreMatches });
+
+    } catch (error) {
+        res.render('match/report', { error });
+    }
 
 });
 

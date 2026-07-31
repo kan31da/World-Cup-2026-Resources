@@ -1,0 +1,26 @@
+<main class="report-section">
+    <section id="report-section">
+        <h2>🏆 Top Scored Matches</h2>
+        <p>The 3 most goal-rich matches of the tournament</p>
+        <ul class="report-list" id="report-list">
+
+
+            {{#if error}}
+            <h2 id="no-post">Error loading top scored matches!</h2>
+            {{else}}
+
+                {{#each topScoreMatches}}
+
+                {{> topScoreMatch}}
+
+                {{else}}
+
+                <h2 id="no-post">There are no matches yet!</h2>
+
+                {{/each}}
+
+            {{/if}}
+
+        </ul>
+    </section>
+</main>

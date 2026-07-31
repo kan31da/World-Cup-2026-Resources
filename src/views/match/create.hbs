@@ -19,15 +19,9 @@
                 <input type="number" id="away-goals" name="awayGoals" value="{{match.awayGoals}}" placeholder="0"
                     min="0" />
 
-                <label>Stage</label>
-                <select id="stage" name="stage">
-                    <option value="">Select stage...</option>
-                    <option>Group Stage</option>
-                    <option>Round of 16</option>
-                    <option>Quarter-final</option>
-                    <option>Semi-final</option>
-                    <option>Final</option>
-                </select>
+
+                {{> stage }}
+
 
                 <label>Venue</label>
                 <input type="text" id="venue" name="venue" value="{{match.venue}}"

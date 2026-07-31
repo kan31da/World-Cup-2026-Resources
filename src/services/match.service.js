@@ -17,6 +17,45 @@ export async function getAllMatches() {
     return result;
 }
 
+export async function GetTopScoreMatches() {
+    const matches = await prisma.match.findMany({
+        select: {
+            homeTeam: true,
+            awayTeam: true,
+            homeGoals: true,
+            awayGoals: true,
+            stage: true,
+            venue: true,
+            date: true,
+            imageUrl: true,
+            description: true,
+            owner: true,
+            // createdAt: true,
+        },
+    });
+
+    const matchesWithTotalGoals = matches.map(match => ({
+        homeTeam: match.homeTeam,
+        awayTeam: match.awayTeam,
+        homeGoals: match.homeGoals,
+        awayGoals: match.awayGoals,
+        totalGoals: match.homeGoals + match.awayGoals,
+        stage: match.stage,
+        venue: match.venue,
+        date: match.date,
+        imageUrl: match.imageUrl,
+        description: match.description,
+        ownerEmail: match.owner.email,
+        createdAt: match.date,
+    }));
+
+    matchesWithTotalGoals.sort((a, b) => b.totalGoals - a.totalGoals);
+
+    const top3Matches = matchesWithTotalGoals.slice(0, 3);
+
+    return top3Matches;
+}
+
 export async function getLatest() {
     const result = await prisma.match.findMany({
         orderBy: {
